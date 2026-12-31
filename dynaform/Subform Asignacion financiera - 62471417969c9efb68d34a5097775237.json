@@ -1,0 +1,82 @@
+{
+ "name": "Subform Asignacion financiera",
+ "description": "",
+ "items": [
+  {
+   "type": "form",
+   "variable": "",
+   "var_uid": "",
+   "dataType": "",
+   "id": "62471417969c9efb68d34a5097775237",
+   "name": "Subform Asignacion financiera",
+   "description": "",
+   "mode": "edit",
+   "script": {
+    "type": "js",
+    "code": "$(\"#frm_asignacion_financiera\").setOnchange(function (newVal, oldVal) {\n    let descripcion = \"\";\n\n    try {\n        descripcion = $(\"#frm_asignacion_financiera\").getText() || \"\";\n    } catch (e) {\n        descripcion = $(\"#frm_asignacion_financiera option:selected\").text() || \"\";\n    }\n\n    $(\"#frm_financiero_robo\").setValue(descripcion.trim());\n});"
+   },
+   "language": "en",
+   "externalLibs": "",
+   "printable": false,
+   "items": [
+    [
+     {
+      "type": "suggest",
+      "variable": "frm_asignacion_financiera",
+      "var_uid": "43325240269c9f33aa75c40078819976",
+      "dataType": "string",
+      "protectedValue": false,
+      "id": "frm_asignacion_financiera",
+      "name": "frm_asignacion_financiera",
+      "label": "Financiera",
+      "tabIndex": "",
+      "defaultValue": "",
+      "placeholder": "-- Seleccione --",
+      "hint": "",
+      "ariaLabel": "",
+      "required": true,
+      "requiredFieldErrorMessage": "",
+      "mode": "parent",
+      "datasource": "database",
+      "dbConnection": "workflow",
+      "dbConnectionLabel": "PM Database",
+      "sql": "select CODIGO , DESCRIPCION FROM ADMIN_CATALOGOS\nWHERE COD_CATALOGO = 'CAT_ASIGNACION_FINANCIERA'",
+      "memoryCache": false,
+      "dataVariable": "",
+      "options": [
+       {
+        "value": "",
+        "label": "-- Seleccione --"
+       }
+      ],
+      "delay": 0,
+      "resultsLimit": "100",
+      "forceSelection": false,
+      "var_name": "frm_asignacion_financiera",
+      "colSpan": 6
+     },
+     {
+      "colSpan": 6
+     }
+    ]
+   ],
+   "variables": [
+    {
+     "var_uid": "43325240269c9f33aa75c40078819976",
+     "prj_uid": "49147620268a107ad7bf801072911615",
+     "var_name": "frm_asignacion_financiera",
+     "var_field_type": "string",
+     "var_field_size": 10,
+     "var_label": "string",
+     "var_dbconnection": "workflow",
+     "var_dbconnection_label": "PM Database",
+     "var_sql": "",
+     "var_null": 0,
+     "var_default": "",
+     "var_accepted_values": "[]",
+     "inp_doc_uid": ""
+    }
+   ]
+  }
+ ]
+}

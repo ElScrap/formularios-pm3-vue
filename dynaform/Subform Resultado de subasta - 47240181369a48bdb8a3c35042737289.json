@@ -1,0 +1,187 @@
+{
+ "name": "Subform Resultado de subasta",
+ "description": "",
+ "items": [
+  {
+   "type": "form",
+   "variable": "",
+   "var_uid": "",
+   "dataType": "",
+   "id": "47240181369a48bdb8a3c35042737289",
+   "name": "Subform Resultado de subasta",
+   "description": "",
+   "mode": "edit",
+   "script": {
+    "type": "js",
+    "code": "\r\n$(document).ready(function () {\r\n    disableField(\"#frm_reSubasta_seVendio\", $(\"#frm_reSubasta_envioSubastadora\").getValue() == \"NO\" || taskData?.element_id == \"node_4062\");\r\n    toggleVisibility(\"#frm_reSubasta_valorReal\", $(\"#frm_reSubasta_seVendio\").getValue() == \"SI\");\r\n    //toggleVisibility(\"#frm_reSubasta_envioSubastadora\", false);\r\n    let tasks = [\"node_3576\", \"node_3752\", \"node_3604\", \"node_4062\"];\r\n    let task_ei = taskData?.element_id || null;\r\n    let requiereSubasta = $(\"#frm_subastadora_requiere\").getValue() === \"SI\";\r\n    if (!tasks.includes(task_ei)) {\r\n        disableField([\"#frm_reSubasta_seVendio\", \"#frm_reSubasta_valorReal\"], true);\r\n        toggleValidationForm(false, [\"12633422869a48261c10ed6046006850\", \"47240181369a48bdb8a3c35042737289\", \"57440820769700889f38786085320376\"]);\r\n    }\r\n    if (!requiereSubasta) {\r\n        toggleValidationForm(false, \"47240181369a48bdb8a3c35042737289\");\r\n    }\r\n});\r\n\r\n$(\"#frm_reSubasta_seVendio\").setOnchange(function (newValue, oldValue) {\r\n    toggleVisibility(\"#frm_reSubasta_valorReal\", newValue == \"SI\");\r\n});\r\n\r\nsetControlListener('frm_reSubasta_valorReal', 'input', function (e) {\r\n    //Numero con dos decimales nomas 12.65, 12.635 se convierte a 12.63, 12.6 se convierte a 12.60, 12 se convierte a 12.00\r\n    let value = e.target.value;\r\n    value = value.replace(/[^0-9.]/g, ''); // Elimina caracteres no numéricos ni puntos\r\n    const parts = value.split('.');\r\n    if (parts.length > 2) {\r\n        value = parts[0] + '.' + parts[1]; // Mantiene solo el primer punto\r\n    }\r\n    if (parts[1]) {\r\n        value = parts[0] + '.' + parts[1].substring(0, 2); // Limita a dos decimales\r\n    }\r\n\r\n\r\n    e.target.value = value;\r\n});"
+   },
+   "language": "en",
+   "externalLibs": "",
+   "printable": false,
+   "items": [
+    [
+     {
+      "type": "label",
+      "id": "lblResSubasta",
+      "label": "<span style=\"font-size: 20px; font-weight:bold; color: #2167AE;\">Resultado Subasta </span>",
+      "ariaLabel": "",
+      "colSpan": 12
+     }
+    ],
+    [
+     {
+      "type": "radio",
+      "variable": "frm_reSubasta_seVendio",
+      "var_uid": "87021572069aa07e445b071085041321",
+      "dataType": "string",
+      "protectedValue": false,
+      "id": "frm_reSubasta_seVendio",
+      "name": "frm_reSubasta_seVendio",
+      "label": "¿Se vendió?",
+      "tabIndex": "",
+      "defaultValue": "",
+      "hint": "",
+      "ariaLabel": "",
+      "ariaLabelVisible": true,
+      "required": true,
+      "requiredFieldErrorMessage": "",
+      "mode": "parent",
+      "datasource": "database",
+      "dbConnection": "workflow",
+      "dbConnectionLabel": "PM Database",
+      "sql": "",
+      "memoryCache": false,
+      "dataVariable": "",
+      "options": [
+       {
+        "value": "SI",
+        "label": "SI"
+       },
+       {
+        "value": "NO",
+        "label": "NO"
+       }
+      ],
+      "var_name": "frm_reSubasta_seVendio",
+      "colSpan": 6
+     },
+     {
+      "type": "text",
+      "variable": "frm_reSubasta_valorReal",
+      "var_uid": "22437750169b85ce9f423d8022440034",
+      "dataType": "string",
+      "protectedValue": false,
+      "id": "frm_reSubasta_valorReal",
+      "name": "frm_reSubasta_valorReal",
+      "label": "Valor Real",
+      "tabIndex": "",
+      "defaultValue": "",
+      "placeholder": "",
+      "hint": "",
+      "ariaLabel": "",
+      "required": true,
+      "requiredFieldErrorMessage": "",
+      "textTransform": "none",
+      "validate": "",
+      "validateMessage": "",
+      "maxLength": 1000,
+      "formula": "",
+      "mode": "parent",
+      "operation": "",
+      "dbConnection": "workflow",
+      "dbConnectionLabel": "PM Database",
+      "sql": "",
+      "memoryCache": false,
+      "var_name": "frm_reSubasta_valorReal",
+      "colSpan": 6
+     }
+    ],
+    [
+     {
+      "type": "radio",
+      "variable": "frm_reSubasta_envioSubastadora",
+      "var_uid": "98358925269aa083b002bc5040060066",
+      "dataType": "string",
+      "protectedValue": false,
+      "id": "frm_reSubasta_envioSubastadora",
+      "name": "frm_reSubasta_envioSubastadora",
+      "label": "¿Envió Subastadora?",
+      "tabIndex": "",
+      "defaultValue": "SI",
+      "hint": "",
+      "ariaLabel": "",
+      "ariaLabelVisible": true,
+      "required": true,
+      "requiredFieldErrorMessage": "",
+      "mode": "disabled",
+      "datasource": "database",
+      "dbConnection": "workflow",
+      "dbConnectionLabel": "PM Database",
+      "sql": "",
+      "memoryCache": false,
+      "dataVariable": "",
+      "options": [
+       {
+        "value": "SI",
+        "label": "SI"
+       },
+       {
+        "value": "NO",
+        "label": "NO"
+       }
+      ],
+      "var_name": "frm_reSubasta_envioSubastadora",
+      "colSpan": 12
+     }
+    ]
+   ],
+   "variables": [
+    {
+     "var_uid": "87021572069aa07e445b071085041321",
+     "prj_uid": "49147620268a107ad7bf801072911615",
+     "var_name": "frm_reSubasta_seVendio",
+     "var_field_type": "string",
+     "var_field_size": 10,
+     "var_label": "string",
+     "var_dbconnection": "workflow",
+     "var_dbconnection_label": "PM Database",
+     "var_sql": "",
+     "var_null": 0,
+     "var_default": "",
+     "var_accepted_values": "[]",
+     "inp_doc_uid": ""
+    },
+    {
+     "var_uid": "22437750169b85ce9f423d8022440034",
+     "prj_uid": "49147620268a107ad7bf801072911615",
+     "var_name": "frm_reSubasta_valorReal",
+     "var_field_type": "string",
+     "var_field_size": 10,
+     "var_label": "string",
+     "var_dbconnection": "workflow",
+     "var_dbconnection_label": "PM Database",
+     "var_sql": "",
+     "var_null": 0,
+     "var_default": "",
+     "var_accepted_values": "[]",
+     "inp_doc_uid": ""
+    },
+    {
+     "var_uid": "98358925269aa083b002bc5040060066",
+     "prj_uid": "49147620268a107ad7bf801072911615",
+     "var_name": "frm_reSubasta_envioSubastadora",
+     "var_field_type": "string",
+     "var_field_size": 10,
+     "var_label": "string",
+     "var_dbconnection": "workflow",
+     "var_dbconnection_label": "PM Database",
+     "var_sql": "",
+     "var_null": 0,
+     "var_default": "",
+     "var_accepted_values": "[]",
+     "inp_doc_uid": ""
+    }
+   ]
+  }
+ ]
+}
